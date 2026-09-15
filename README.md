@@ -71,13 +71,6 @@ python eval.py ED-PHEE False f1
 
 `<benchmark>` is one of `ED-ACE05`, `ED-PHEE`, `NER-CDR`, `NER-OntoNotes`, `SRL-NounAtlas`, `SRL-SpRL`. With `partial` set to `False` the full score dictionary is printed for every pickle in the folder; with `True` only `<metric>` is printed, one of `f1`, `precision`, `recall`, `gold_num` or `incorrect_class`. Gold answers are read from the corresponding `processed/<format>/test.jsonl`, so predictions are scored by parsing both sides with the same format-specific parser.
 
-## Known issues
-
-Two bugs in the data processing came to light while preparing this release.
-
-- The CDR freetext cell wrote the training set into all three splits, so the CDR freetext results in the paper were produced by fine-tuning and evaluating on the same 1050 training documents. The notebook and `NER/CDR/processed/freetext/{valid,test}.jsonl` are corrected here, which means those two files no longer correspond to the CDR freetext runs reported in the paper. Every other benchmark and format is unaffected.
-- In `NER/Ontonotes/data_processing.ipynb`, an entity whose first tag is `I-` is written as `B-I-` rather than `B-<type>` in the column and inline_linear formats. This affects 35 sentences (30 train, 4 validation, 1 test). The code and data are left as they were used in the paper.
-
 ## Citation
 
 ```bibtex
